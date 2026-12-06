@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+:root{--green:#087a50;--deep:#075c3e;--mint:#edf8f3;--ink:#172b24;--muted:#687b73;--line:#e1ebe6;--white:#fff;--shadow:0 12px 34px rgba(18,65,46,.07)}
+body{margin:0;background:#f7fbf9;color:var(--ink);font-family:Arial,"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.55}
+button,input,select{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+.hs-header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px)}
+.hs-brand{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;line-height:1.15}
+.hs-brand b{color:var(--green)}.hs-brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.back-home{color:var(--deep);text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:10px;font-size:14px}
+.hs-main{width:min(1180px,92%);margin:34px auto 60px}
+.hs-hero{background:linear-gradient(130deg,#eaf7f1,#f7fbf9 70%);border:1px solid #dcefe5;border-radius:24px;padding:34px 36px;margin-bottom:24px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--green);font-weight:800;margin:0 0 8px}
+.hs-hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 8px;color:#123d2c}
+.hs-hero>p:not(.eyebrow){color:#536b60;margin:0 0 20px}
+.search-panel{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dce8e1;border-radius:15px;padding:8px 9px;box-shadow:0 5px 18px rgba(20,70,48,.05)}
+.search-symbol{font-size:26px;color:var(--green);padding-left:8px}
+.search-panel input{flex:1;min-width:0;border:0;outline:0;padding:10px 4px;color:var(--ink)}
+.search-panel button{border:0;border-radius:10px;padding:11px 18px;background:var(--green);color:#fff;cursor:pointer;font-weight:700}
+.search-panel .clear-btn{background:#edf4f0;color:#345548}
+.search-hint{font-size:12px!important;margin:9px 4px 0!important;color:#6b7f75!important}
+.hs-layout{display:grid;grid-template-columns:245px 1fr;gap:22px;align-items:start}
+.hs-filters,.hs-results,.hospital-detail,.hs-notice{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.hs-filters{padding:20px;position:sticky;top:16px}
+.filter-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.filter-heading h2,.results-top h2{font-size:18px;margin:0}
+.filter-heading button{border:0;background:transparent;color:var(--green);cursor:pointer;font-size:13px}
+.hs-filters label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}
+.hs-filters select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink)}
+.filter-note{margin-top:18px;background:#f3f8f5;padding:12px;border-radius:10px;color:var(--muted);font-size:12px}
+.hs-results{padding:22px}
+.results-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.results-top p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.hospital-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hospital-card{border:1px solid var(--line);border-radius:15px;padding:18px;transition:.18s;background:#fff}
+.hospital-card:hover{border-color:#9bcbb3;transform:translateY(-2px)}
+.hospital-card h3{font-size:16px;line-height:1.4;margin:0 0 7px;color:#183e2e}
+.hospital-meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.pill{display:inline-flex;padding:4px 9px;border-radius:20px;font-size:11px;background:#edf6f1;color:#286044}
+.pill.private{background:#f2f1fa;color:#554d82}
+.hospital-address{font-size:12px;color:var(--muted);margin:7px 0 13px}
+.card-summary{font-size:12px;color:#53685e;margin:0 0 14px}
+.open-detail{border:0;background:var(--green);color:#fff;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}
+.empty-state{text-align:center;padding:42px 15px;color:var(--muted)}
+.hospital-detail{margin-top:24px;padding:24px;scroll-margin-top:15px}
+.detail-heading{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.detail-heading h2{font-size:25px;margin:0 0 4px}
+.detail-heading p:last-child{margin:0;color:var(--muted);font-size:13px}
+.close-detail{background:#edf4f0;border:0;color:#345548;border-radius:9px;padding:10px 13px;cursor:pointer;white-space:nowrap}
+.detail-address{font-size:13px;color:var(--muted);margin:12px 0 18px}
+.detail-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.detail-tab{border:1px solid var(--line);background:#fff;color:#486157;padding:9px 13px;border-radius:9px;cursor:pointer;font-size:13px}
+.detail-tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.detail-content{padding-top:17px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.info-item{border:1px solid var(--line);border-radius:12px;padding:13px}
+.info-item h4{font-size:14px;margin:0 0 5px}
+.info-item p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.status{display:inline-flex;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.status.have{background:#e7f6ed;color:#167344}.status.no{background:#fff0ef;color:#b4443c}.status.pause{background:#fff5df;color:#95610b}
+.fee{font-weight:700;color:#244d3a;font-size:13px}
+.hs-notice{margin-top:22px;padding:18px 20px;background:#f4f8f6;box-shadow:none}
+.hs-notice strong{font-size:14px;color:#315545}
+.hs-notice p{font-size:12px;color:#64776e;margin:5px 0 0}
+.hs-footer{text-align:center;padding:25px;color:#829188;font-size:12px}
+@media(max-width:800px){.hs-layout{grid-template-columns:1fr}.hs-filters{position:static}.hospital-grid{grid-template-columns:1fr}.hs-hero{padding:25px 20px}.hs-main{width:94%;margin-top:20px}.hs-header{padding:0 3%;height:68px}.hs-brand{font-size:16px}.back-home{font-size:12px;padding:8px 10px}}
+@media(max-width:520px){.search-panel{flex-wrap:wrap}.search-panel input{flex:1 1 calc(100% - 55px)}.search-panel button{flex:1}.detail-heading{display:block}.close-detail{margin-top:12px}.info-grid{grid-template-columns:1fr}.hospital-detail{padding:17px}}

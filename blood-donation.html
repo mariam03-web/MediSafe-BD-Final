@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কাছাকাছি ব্লাড ডোনেশন সেন্টার | MediSafe BD</title>
+  <link rel="stylesheet" href="blood-donation.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header class="page-header"><a href="index.html" class="back-link">← হোমপেজ</a><div><span class="eyebrow">MEDISAFE BD</span><h1>🩸 কাছাকাছি ব্লাড ডোনেশন সেন্টার</h1><p>আপনার অবস্থানের কাছের রক্তদান কেন্দ্রগুলো ম্যাপে খুঁজুন</p></div></header>
+  <main class="page-wrap">
+    <div class="notice">প্রজেক্ট প্রদর্শনীর জন্য কাল্পনিক কেন্দ্র ও যোগাযোগের তথ্য ব্যবহার করা হয়েছে। বাস্তবে যাওয়ার আগে তথ্য যাচাই করুন।</div>
+    <section class="toolbar"><div><h2>আপনার কাছাকাছি কেন্দ্র</h2><p id="location-status">আপনার বর্তমান অবস্থান পেতে লোকেশন চালু করুন।</p></div><button id="locate-btn" class="primary-btn">📍 আমার লোকেশন দেখুন</button></section>
+    <div id="map" class="map"></div>
+    <section class="results-head"><h2>কেন্দ্রের তালিকা</h2><span id="result-count"></span></section>
+    <div id="center-list" class="center-grid"></div>
+    <footer>ম্যাপের তথ্য OpenStreetMap থেকে লোড হয়। দূরত্ব সরলরেখায় হিসাব করা হয়; রাস্তার দূরত্ব আলাদা হতে পারে।</footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="blood-donation.js"></script>
+</body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediSafe BD হাসপাতাল, চিকিৎসা, পরীক্ষা ও অপারেশন সংক্রান্ত তথ্য">
+  <title>হাসপাতাল ও সেবা খুঁজুন | MediSafe BD</title>
+  <link rel="stylesheet" href="hospitals.css">
+</head>
+<body>
+  <header class="hs-header">
+    <a class="hs-brand" href="index.html"><span class="brand-mark">M</span><span>MediSafe <b>BD</b><small>স্বাস্থ্যসেবা, আপনার হাতেই</small></span></a>
+    <a class="back-home" href="index.html">← হোমপেজে ফিরুন</a>
+  </header>
+
+  <main class="hs-main">
+    <section class="hs-hero">
+      <p class="eyebrow">MEDISAFE BD · HOSPITAL & SERVICES</p>
+      <h1>হাসপাতাল ও সেবা খুঁজুন</h1>
+      <p>হাসপাতালের বিভাগ, চিকিৎসা, পরীক্ষা-নিরীক্ষা, ফি ও অপারেশনের তথ্য এক জায়গায় দেখুন।</p>
+      <form id="hospitalSearchForm" class="search-panel" role="search">
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input id="hospitalSearchInput" type="search" autocomplete="off" placeholder="হাসপাতাল, বিভাগ, পরীক্ষা বা অপারেশনের নাম লিখুন">
+        <button type="submit">খুঁজুন</button>
+        <button type="button" id="clearHospitalSearch" class="clear-btn">মুছুন</button>
+      </form>
+      <p class="search-hint">যেমন: কুর্মিটোলা, চক্ষু বিভাগ, CT Scan, ছানি অপারেশন</p>
+    </section>
+
+    <section class="hs-layout">
+      <aside class="hs-filters">
+        <div class="filter-heading"><h2>ফিল্টার</h2><button id="resetHospitalFilters" type="button">রিসেট</button></div>
+        <label for="hsCityFilter">এলাকা</label>
+        <select id="hsCityFilter">
+          <option value="">ঢাকা ও গাজীপুর</option>
+          <option value="ঢাকা">ঢাকা</option>
+          <option value="গাজীপুর">গাজীপুর</option>
+        </select>
+        <label for="hsTypeFilter">হাসপাতালের ধরন</label>
+        <select id="hsTypeFilter">
+          <option value="">সব ধরনের</option>
+          <option value="সরকারি">সরকারি</option>
+          <option value="বেসরকারি">বেসরকারি</option>
+        </select>
+        <div class="filter-note">ফিল্টার বা সার্চ পরিবর্তন করলে ফলাফল সঙ্গে সঙ্গে আপডেট হবে।</div>
+      </aside>
+
+      <section class="hs-results">
+        <div class="results-top">
+          <div><h2>হাসপাতালের তালিকা</h2><p id="hsResultSummary" aria-live="polite">তথ্য লোড হচ্ছে…</p></div>
+        </div>
+        <div id="hospitalCards" class="hospital-grid" aria-live="polite"></div>
+        <div id="hsEmptyState" class="empty-state" hidden>
+          <h3>কোনো হাসপাতাল পাওয়া যায়নি</h3>
+          <p>অন্য নাম, বিভাগ বা পরীক্ষা দিয়ে খুঁজে দেখুন।</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="hospitalDetail" class="hospital-detail" hidden aria-live="polite">
+      <div class="detail-heading">
+        <div><p class="eyebrow">HOSPITAL PROFILE</p><h2 id="detailHospitalName"></h2><p id="detailHospitalMeta"></p></div>
+        <button id="closeHospitalDetail" type="button" class="close-detail">তালিকায় ফিরুন</button>
+      </div>
+      <p id="detailHospitalAddress" class="detail-address"></p>
+      <div class="detail-tabs" role="tablist">
+        <button type="button" class="detail-tab active" data-tab="departments">বিভাগ ও চিকিৎসা</button>
+        <button type="button" class="detail-tab" data-tab="tests">পরীক্ষা ও ফি</button>
+        <button type="button" class="detail-tab" data-tab="surgeries">অপারেশন</button>
+      </div>
+      <div id="detailContent" class="detail-content"></div>
+    </section>
+
+    <section class="hs-notice">
+      <strong>প্রকল্পের তথ্য সম্পর্কে গুরুত্বপূর্ণ নোট</strong>
+      <p>এই পৃষ্ঠার হাসপাতালভিত্তিক সেবা, পরীক্ষা, অপারেশন ও ফি প্রকল্প উপস্থাপনার জন্য সাজানো তথ্য। এগুলোকে হাসপাতালের বর্তমান সেবার নিশ্চয়তা হিসেবে ব্যবহার করবেন না। চিকিৎসা নিতে বা পরীক্ষা করাতে যাওয়ার আগে সংশ্লিষ্ট হাসপাতালের সঙ্গে যোগাযোগ করে বর্তমান সুবিধা ও ফি জেনে নিন।</p>
+    </section>
+  </main>
+  <footer class="hs-footer">© MediSafe BD · স্বাস্থ্য সুরক্ষা সিস্টেম</footer>
+  <script src="hospitals.js"></script>
+</body>
+</html>

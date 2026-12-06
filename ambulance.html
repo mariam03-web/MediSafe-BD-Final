@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>জরুরি অ্যাম্বুলেন্স | MediSafe BD</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="ambulance.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">MediSafe <span>BD</span></a>
+    <a class="back-link" href="index.html">← হোমপেজ</a>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">🚑 জরুরি স্বাস্থ্যসেবা</div>
+      <h1>কাছাকাছি অ্যাম্বুলেন্স খুঁজুন</h1>
+      <p>আপনার বর্তমান অবস্থান ব্যবহার করে আশেপাশে সেবা চালু থাকা অ্যাম্বুলেন্স দেখুন।</p>
+      <button id="locateBtn" class="primary-btn">📍 আমার বর্তমান অবস্থান খুঁজুন</button>
+      <p id="locationMessage" class="message" role="status">লোকেশন পেতে বাটনে চাপ দিন এবং ব্রাউজারের অনুমতি দিন।</p>
+    </section>
+
+    <section class="map-panel">
+      <div class="panel-heading">
+        <div><h2>আপনার আশেপাশের অ্যাম্বুলেন্স</h2><p>২০ কিলোমিটারের মধ্যে পাওয়া অবস্থানগুলো</p></div>
+        <span id="connectionState" class="small-state">সংযোগ হচ্ছে…</span>
+      </div>
+      <div id="ambulanceMap" aria-label="অ্যাম্বুলেন্সের মানচিত্র"></div>
+      <div class="legend">
+        <span><i class="dot patient-dot"></i> আপনার অবস্থান</span>
+        <span><i class="dot available-dot"></i> খালি</span>
+        <span><i class="dot trip-dot"></i> রোগী বহন করছে</span>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="results-title"><h2>কাছাকাছি অ্যাম্বুলেন্স</h2><span id="resultCount">০টি</span></div>
+      <div id="ambulanceList" class="ambulance-list">
+        <div class="empty-state">প্রথমে আপনার বর্তমান অবস্থান খুঁজুন।</div>
+      </div>
+    </section>
+    <aside class="safety-note">
+      <strong>জরুরি সতর্কতা:</strong> এটি MediSafe BD-এর অ্যাম্বুলেন্স খোঁজার ব্যবস্থা। তালিকায় থাকা তথ্য চালকের দেওয়া অবস্থান ও স্ট্যাটাসের ওপর নির্ভরশীল। জরুরি অবস্থায় নিকটস্থ হাসপাতাল বা স্থানীয় জরুরি সেবার সঙ্গেও যোগাযোগ করুন।
+    </aside>
+    <footer><a href="ambulance-driver.html">অ্যাম্বুলেন্স চালক? এখানে লগইন / নিবন্ধন করুন</a></footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="ambulance.js"></script>
+</body>
+</html>

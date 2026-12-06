@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediSafe BD - Doctor Portal</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f1f8f4;color:#20352b}
+header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce9e0;position:sticky;top:0;z-index:5}
+.brand{font-size:23px;font-weight:bold;color:#087443}
+.brand span{color:#45a66e}
+button{border:0;border-radius:8px;padding:10px 16px;background:#087443;color:white;cursor:pointer;font-size:14px}
+button:hover{background:#075d36}
+button.secondary{background:#e5f2e9;color:#087443}
+button.danger{background:#b83232}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:230px;background:#0c5638;color:white;padding:20px 12px}
+aside h3{padding:0 10px}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;color:white;margin:5px 0;padding:12px;border-radius:8px}
+.navbtn:hover,.navbtn.active{background:#18764e}
+main{flex:1;padding:24px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{color:#087443;margin-top:0}
+.card{background:#fff;padding:20px;border-radius:13px;margin:14px 0;box-shadow:0 3px 12px #183d2810}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{font-size:27px;color:#087443;font-weight:bold;margin-top:8px}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbdacf;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:85px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.muted{color:#64766b;font-size:13px}
+.notice{padding:12px;border-radius:8px;background:#fff5dc;color:#785300;margin:12px 0}
+.success{background:#e5f6eb;color:#17633b;padding:12px;border-radius:8px}
+.error{background:#ffeded;color:#9b2929;padding:12px;border-radius:8px}
+.record{border:1px solid #e0eae3;border-radius:10px;padding:14px;margin:10px 0;background:#fff}
+.tag{display:inline-block;background:#e6f4eb;color:#087443;border-radius:20px;padding:4px 9px;font-size:12px}
+.hidden{display:none!important}
+#loginBox{max-width:460px;margin:55px auto}
+#loginBox .card{padding:28px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #e3ece5;text-align:left}
+.rx-paper{background:#fff;border:1px solid #aab9ae;padding:22px;max-width:700px;margin-top:15px}
+.rx-paper h3{text-align:center;color:#087443}
+@media(max-width:700px){
+.layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+aside h3{display:none}
+.navbtn{white-space:nowrap;width:auto;margin:2px}
+main{padding:14px}
+header{padding:12px}
+}
+@media print{
+header,aside,.no-print,#loginBox{display:none!important}
+.layout{display:block}
+main{padding:0}
+.page{display:none!important}
+#prescription.page.active{display:block!important}
+.rx-paper{border:0;max-width:none}
+}
+</style>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">MediSafe <span>BD</span> | Doctor Portal</div>
+    <button id="logoutBtn" class="secondary hidden" onclick="logout()">লগআউট</button>
+</header>
+
+<!-- Login and Registration -->
+<section id="loginBox">
+
+    <div class="card">
+
+        <div id="doctorLoginForm">
+            <h2>ডাক্তার লগইন</h2>
+            <p class="muted">আপনার নিবন্ধিত ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+
+            <label>ইমেইল</label>
+            <input id="doctorEmail" type="email" placeholder="আপনার ইমেইল">
+
+            <label>পাসওয়ার্ড</label>
+            <input id="doctorPassword" type="password" placeholder="আপনার পাসওয়ার্ড">
+
+            <button style="width:100%;margin-top:18px" onclick="login()">লগইন করুন</button>
+
+            <p class="muted" style="text-align:center;margin-top:18px">
+                নতুন অ্যাকাউন্ট নেই?
+                <a href="#" onclick="showDoctorRegister();return false;">রেজিস্ট্রেশন করুন</a>
+            </p>
+        </div>
+
+        <div id="doctorRegisterForm" class="hidden">
+            <h2>ডাক্তার রেজিস্ট্রেশন</h2>
+            <p class="muted">আপনার তথ্য দিয়ে নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+
+            <label>ডাক্তারের নাম</label>
+            <input id="registerDoctorName" placeholder="আপনার নাম">
+
+            <label>ইমেইল</label>
+            <input id="registerDoctorEmail" type="email" placeholder="আপনার ইমেইল">
+
+            <label>পাসওয়ার্ড</label>
+            <input id="registerDoctorPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+
+            <button style="width:100%;margin-top:18px" onclick="registerDoctor()">অ্যাকাউন্ট তৈরি করুন</button>
+
+            <p class="muted" style="text-align:center;margin-top:18px">
+                আগে থেকেই অ্যাকাউন্ট আছে?
+                <a href="#" onclick="showDoctorLogin();return false;">লগইন করুন</a>
+            </p>
+        </div>
+
+        <p id="loginMessage" class="muted"></p>
+
+    </div>
+</section>
+
+<!-- Doctor Portal -->
+<div id="portal" class="layout hidden">
+
+    <aside>
+        <h3>Doctor Menu</h3>
+
+        <button class="navbtn active" onclick="showPage('dashboard',this)">Dashboard</button>
+        <button class="navbtn" onclick="showPage('search',this)">Patient Search</button>
+        <button class="navbtn" onclick="showPage('records',this)">Patient Records</button>
+        <button class="navbtn" onclick="showPage('prescription',this)">Prescription</button>
+        <button class="navbtn" onclick="showPage('antibiotics',this)">Antibiotic History</button>
+    </aside>
+
+    <main>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+            <h2>Doctor Dashboard</h2>
+
+            <div class="card">
+                স্বাগতম, <b id="welcomeDoctor"></b>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    নিবন্ধিত রোগী
+                    <div class="stat" id="patientCount">0</div>
+                </div>
+
+                <div class="card">
+                    সংরক্ষিত প্রেসক্রিপশন
+                    <div class="stat" id="rxCount">0</div>
+                </div>
+
+                <div class="card">
+                    Antibiotic Records
+                    <div class="stat" id="abCount">0</div>
+                </div>
+            </div>
+
+            <div class="notice">
+                রোগীর তথ্য দেখার আগে রোগীর সম্মতি নেওয়া আবশ্যক।
+            </div>
+        </section>
+
+        <!-- Patient Search -->
+        <section id="search" class="page">
+            <h2>রোগী খুঁজুন</h2>
+
+            <div class="card">
+                <p>রোগীর Patient ID অথবা নিবন্ধনের Email দিয়ে খুঁজুন।</p>
+
+                <label>Patient ID / Email</label>
+                <input id="patientSearch" placeholder="যেমন: MSBD12345678 অথবা Email">
+
+                <button onclick="searchPatient()">রোগী খুঁজুন</button>
+
+                <div id="searchResult"></div>
+            </div>
+        </section>
+
+        <!-- Patient Records -->
+        <section id="records" class="page">
+            <h2>Patient Records</h2>
+
+            <div class="card">
+                <div id="selectedPatientLabel" class="muted">
+                    প্রথমে Patient Search থেকে রোগী নির্বাচন করুন।
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Patient Information</h3>
+                <div id="patientInfo">কোনো রোগী নির্বাচন করা হয়নি।</div>
+            </div>
+
+            <div class="card">
+                <h3>রোগীর লেখা উপসর্গ</h3>
+                <div id="symptomRecords">কোনো রোগী নির্বাচন করা হয়নি।</div>
+            </div>
+
+            <div class="card">
+                <h3>Previous Prescriptions</h3>
+                <div id="previousPrescriptions">কোনো রোগী নির্বাচন করা হয়নি।</div>
+            </div>
+
+            <div class="card">
+                <h3>Test Reports</h3>
+                <div id="testReports">কোনো রোগী নির্বাচন করা হয়নি।</div>
+            </div>
+
+            <div class="notice">
+                রোগীর লেখা উপসর্গ ও পূর্বের রেকর্ড এখানে শুধু দেখা যাবে।
+                ডাক্তার এখান থেকে রোগীর লেখা পরিবর্তন করতে পারবেন না।
+            </div>
+        </section>
+
+        <!-- Prescription -->
+        <section id="prescription" class="page">
+            <h2>নতুন Prescription</h2>
+
+            <div class="card">
+
+                <p id="rxPatientName" class="muted">
+                    প্রথমে Patient Search থেকে রোগী নির্বাচন করুন।
+                </p>
+
+                <label>Prescription পদ্ধতি</label>
+                <select id="rxMode" onchange="changeRxMode()">
+                    <option value="computer">Computer-based Prescription</option>
+                    <option value="pad">Online Prescription Pad</option>
+                    <option value="image">Upload Handwritten Prescription</option>
+                </select>
+
+                <div id="computerMode">
+
+                    <label>Diagnosis / রোগ নির্ণয়</label>
+                    <input id="diagnosis" placeholder="রোগ নির্ণয় লিখুন">
+
+                    <label>Assessment / Clinical Notes</label>
+                    <textarea id="assessment" placeholder="রোগীর অবস্থা ও চিকিৎসা-সংক্রান্ত নোট"></textarea>
+
+                    <label>Investigation Advice</label>
+                    <textarea id="investigation" placeholder="যে পরীক্ষা করতে বলা হচ্ছে"></textarea>
+
+                    <label>Medicine Name ও Dose</label>
+                    <textarea id="medicines" placeholder="ওষুধের নাম, মাত্রা, কতবার ও কতদিন"></textarea>
+
+                    <label>অন্যান্য নির্দেশনা</label>
+                    <textarea id="instructions" placeholder="রোগীর জন্য নির্দেশনা"></textarea>
+
+                    <label>Antibiotic দেওয়া হয়েছে?</label>
+                    <select id="hasAntibiotic" onchange="toggleAntibiotic()">
+                        <option value="no">না</option>
+                        <option value="yes">হ্যাঁ</option>
+                    </select>
+
+                    <div id="antibioticFields" class="hidden">
+                        <label>Antibiotic-এর নাম</label>
+                        <input id="antibioticName" placeholder="Antibiotic name">
+
+                        <label>প্রেসক্রিপশনে নির্ধারিত কোর্সের সময়কাল</label>
+                        <input id="antibioticDuration" placeholder="যেমন: ৫ দিন">
+                    </div>
+
+                </div>
+
+                <div id="padMode" class="hidden">
+                    <div class="notice">
+                        এখানে প্রচলিত প্রেসক্রিপশন প্যাডের মতো লিখে সংরক্ষণ ও প্রিন্ট করা যাবে।
+                    </div>
+
+                    <label>প্রেসক্রিপশনের লেখা</label>
+                    <textarea id="padText" style="min-height:240px" placeholder="রোগীর বিবরণ, রোগ নির্ণয়, ওষুধ ও নির্দেশনা লিখুন"></textarea>
+                </div>
+
+                <div id="imageMode" class="hidden">
+                    <label>হাতে লেখা প্রেসক্রিপশনের ছবি নির্বাচন করুন</label>
+                    <input type="file" id="rxImage" accept="image/*" onchange="previewImage(event)">
+
+                    <div id="imagePreview"></div>
+
+                    <label>ছবির বিবরণ (ঐচ্ছিক)</label>
+                    <textarea id="imageDescription" placeholder="প্রেসক্রিপশন সম্পর্কে বিবরণ"></textarea>
+                </div>
+
+                <button onclick="savePrescription()">Prescription সংরক্ষণ করুন</button>
+                <button class="secondary" onclick="printPrescription()">Print</button>
+
+                <div id="rxMessage"></div>
+
+            </div>
+
+            <div id="rxPreview" class="rx-paper">
+                <h3>MediSafe BD - Prescription</h3>
+                <p>রোগী: <span id="previewPatient">নির্বাচন করা হয়নি</span></p>
+                <p>ডাক্তার: <span id="previewDoctor"></span></p>
+                <p class="muted">প্রেসক্রিপশন সংরক্ষণের পর এখানে প্রিভিউ দেখা যাবে।</p>
+            </div>
+        </section>
+
+        <!-- Antibiotic History -->
+        <section id="antibiotics" class="page">
+            <h2>Antibiotic History</h2>
+
+            <div class="card">
+                <p class="muted">
+                    নির্বাচিত রোগীর সংরক্ষিত প্রেসক্রিপশন থেকে Antibiotic তথ্য দেখানো হবে।
+                </p>
+
+                <div id="antibioticRecords">প্রথমে রোগী নির্বাচন করুন।</div>
+            </div>
+
+            <div class="notice">
+                এই তথ্য চিকিৎসককে পূর্বের অ্যান্টিবায়োটিক ব্যবহারের ইতিহাস মনে করিয়ে দেয়।
+                শুধু ব্যবহারের সংখ্যা দেখে ওষুধ বন্ধ বা পরিবর্তনের সিদ্ধান্ত নেওয়া যাবে না।
+                রোগীর অবস্থা, পরীক্ষা ও চিকিৎসাগত নির্দেশনা বিবেচনা করে ডাক্তার চূড়ান্ত সিদ্ধান্ত নেবেন।
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Doctor JavaScript -->
+<script src="doctor.js"></script>
+<script src="antibiotic-safety-alert.js"></script>
+
+</body>
+</html>

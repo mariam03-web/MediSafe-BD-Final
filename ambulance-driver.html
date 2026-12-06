@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>চালক প্যানেল | MediSafe BD</title><link rel="stylesheet" href="ambulance.css"><link rel="stylesheet" href="ambulance-driver.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">MediSafe <span>BD</span></a><a class="back-link" href="ambulance.html">রোগীর পেজ</a></header>
+<main class="container">
+<section class="intro"><div class="eyebrow">🚑 চালক প্যানেল</div><h1>অ্যাম্বুলেন্স চালক</h1><p>নিবন্ধন বা লগইন করে আপনার অ্যাম্বুলেন্সের তথ্য ও সেবার অবস্থা পরিচালনা করুন।</p></section>
+<section class="driver-panel">
+<div id="authPanel">
+<h2>চালক লগইন / নিবন্ধন</h2>
+<label>ইমেইল<input id="email" type="email" autocomplete="email" placeholder="আপনার ইমেইল"></label>
+<label>পাসওয়ার্ড<input id="password" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর"></label>
+<div class="actions"><button id="registerBtn" class="primary-btn">নতুন অ্যাকাউন্ট তৈরি</button><button id="loginBtn" class="secondary-btn">লগইন</button></div>
+<p id="authMessage" class="message" role="status"></p>
+</div>
+<div id="driverPanel" hidden>
+<div class="panel-heading"><h2>আপনার অ্যাম্বুলেন্সের তথ্য</h2><button id="logoutBtn" class="secondary-btn">লগআউট</button></div>
+<label>চালক / অ্যাম্বুলেন্সের নাম<input id="driverName" type="text" placeholder="যেমন: Rahim Ambulance"></label>
+<label>গাড়ির নম্বর<input id="vehicleNumber" type="text" placeholder="গাড়ির রেজিস্ট্রেশন নম্বর"></label>
+<label>যোগাযোগের ফোন নম্বর<input id="phone" type="tel" placeholder="01XXXXXXXXX"></label>
+<label>সেবার অবস্থা<select id="status"><option value="Offline">সেবা বন্ধ (Offline)</option><option value="Available">খালি অ্যাম্বুলেন্স (Available)</option><option value="On trip">রোগী বহন করছে (On trip)</option></select></label>
+<div class="actions"><button id="saveBtn" class="primary-btn">তথ্য সংরক্ষণ করুন</button><button id="shareBtn" class="secondary-btn">📍 বর্তমান লোকেশন শেয়ার / আপডেট</button></div>
+<p id="driverMessage" class="message" role="status"></p>
+<div class="driver-help">Available বা On trip নির্বাচন করলে লোকেশন শেয়ার চালু রাখতে হবে। পেজ খোলা এবং ইন্টারনেট সংযুক্ত থাকলে অবস্থান Firebase-এ আপডেট হবে। Offline করলে লোকেশন শেয়ার বন্ধ হবে এবং রোগীর তালিকা থেকে আপনার অ্যাম্বুলেন্স সরিয়ে দেওয়া হবে।</div>
+</div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script><script src="ambulance-driver.js"></script>
+</body></html>

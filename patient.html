@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Portal | MediSafe BD</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#087653;--dark:#064d3b;--border:#e5ece8}
+body{font-family:'Hind Siliguri',sans-serif;background:#f3f7f5;color:#263b33}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.topbar{height:68px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.logo{font-size:24px;font-weight:700;color:var(--green)}
+.logo span{color:#76a94f}
+.topright{display:flex;align-items:center;gap:13px}
+.user{width:36px;height:36px;background:#eaf5ef;color:var(--green);border-radius:50%;display:grid;place-items:center}
+.logout{background:white;border:1px solid var(--border);padding:8px 14px;border-radius:8px}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{width:245px;background:white;border-right:1px solid var(--border);padding:22px 13px;flex-shrink:0}
+.side-title{font-size:12px;color:#98a69e;font-weight:700;padding:7px 12px 14px}
+.nav{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:8px;margin:3px 0;color:#53645b;font-size:15px}
+.nav:hover,.nav.active{background:#eaf5ef;color:var(--green);font-weight:600}
+.main{flex:1;padding:28px;min-width:0}
+.panel{display:none}
+.panel.active{display:block}
+.welcome{margin-bottom:22px}
+.welcome h1{font-size:25px;color:var(--dark)}
+.welcome p{color:#78877f;margin-top:4px;font-size:14px}
+.idtag{display:inline-block;margin-top:10px;background:#e7f4ec;color:var(--green);padding:5px 12px;border-radius:6px;font-size:13px}
+.card,.form-card{background:white;border:1px solid var(--border);border-radius:13px;padding:21px;margin-bottom:19px}
+.heading{font-size:19px;color:var(--dark);margin-bottom:17px}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info-label{font-size:13px;color:#89968f;margin-bottom:4px}
+.info-value{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat{background:white;border:1px solid var(--border);border-radius:11px;padding:17px}
+.stat strong{display:block;color:var(--green);font-size:25px}
+.stat span{font-size:13px;color:#78877f}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+.field input,.field textarea{width:100%;padding:11px 13px;border:1px solid #dce7e0;border-radius:8px;font-size:14px}
+.field textarea{min-height:120px;resize:vertical}
+.btn{border:0;background:var(--green);color:white;padding:11px 20px;border-radius:8px;font-size:15px;font-weight:600}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.note{font-size:12px;color:#829087;margin-top:10px}
+.record-card{background:white;border:1px solid var(--border);border-radius:10px;padding:17px;margin:12px 0}
+.record-card h3{font-size:16px;color:var(--dark);margin-bottom:8px}
+.record-card p{font-size:14px;color:#68786f;margin-top:7px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.empty{background:white;border:1px dashed #cbdad0;padding:30px;text-align:center;color:#829087;border-radius:11px}
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:100%;max-width:440px;background:white;border-radius:16px;padding:30px;box-shadow:0 8px 35px #164e3010}
+.login-card .logo{text-align:center}
+.login-card h2{margin-top:24px;color:var(--dark)}
+.login-card .sub{text-align:center;color:#829087;margin:6px 0 22px}
+.login-card .btn{width:100%}
+.switch{text-align:center;margin-top:17px;color:#68786f;font-size:14px}
+.switch button{border:0;background:none;color:var(--green);font-weight:700}
+.alert{background:#eaf5ef;color:#315b49;border-radius:8px;padding:12px;font-size:13px;margin-top:18px}
+.mobile-menu{display:none;background:var(--green);color:white;border:0;border-radius:7px;padding:7px 11px}
+.history-card{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;margin:14px 0}
+.history-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.history-card h3{color:var(--dark);font-size:17px}
+.history-card h4{font-size:14px;margin:15px 0 5px;color:#315b49}
+.history-card p{font-size:14px;color:#65756c;line-height:1.7}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.report-card{background:white;border:1px solid var(--border);border-radius:12px;padding:13px}
+.report-preview{height:175px;border-radius:8px;background:#eef2f0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
+.report-preview svg{height:100%;width:100%}
+.report-card h3{font-size:16px;color:var(--dark)}
+.report-card p{font-size:13px;color:#78877f;margin:5px 0 10px}
+.small-btn{border:1px solid var(--green);color:var(--green);background:white;border-radius:7px;padding:7px 12px;font-size:13px}
+.detail{display:none;background:#f6faf7;padding:13px;border-radius:8px;margin-top:10px;font-size:13px;line-height:1.8}
+.detail.show{display:block}
+.rx-image{max-width:100%;max-height:500px;display:block;margin:12px auto;border:1px solid var(--border);border-radius:8px}
+.tag{display:inline-block;background:#eaf5ef;color:var(--green);padding:4px 9px;border-radius:5px;font-size:12px;margin:5px 0}
+@media(max-width:850px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.topbar{padding:0 13px}.logo{font-size:20px}.mobile-menu{display:block}
+.layout{display:block}.sidebar{display:none;width:100%;border-bottom:1px solid var(--border)}
+.sidebar.show{display:block}.main{padding:16px}
+.profile-grid{grid-template-columns:repeat(2,1fr);gap:15px}
+.report-grid{grid-template-columns:1fr}
+}
+</style>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+
+<body>
+<div class="login-page" id="loginPage">
+ <div class="login-card">
+  <div class="logo">MediSafe <span>BD</span></div>
+  <p class="sub">স্বাস্থ্য সুরক্ষা সিস্টেম</p>
+
+  <div id="loginForm">
+   <h2>Patient Login</h2>
+   <p class="sub">আপনার Patient Portal-এ প্রবেশ করুন</p>
+   <div class="field"><label>Gmail Address</label><input type="email" id="loginEmail" placeholder="আপনার Gmail" autocomplete="email"></div>
+   <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="আপনার Password" autocomplete="current-password"></div>
+   <button class="btn" id="loginButton" onclick="login()">Login করুন</button>
+   <p class="switch">নতুন রোগী? <button type="button" onclick="showRegister()">Registration করুন</button></p>
+  </div>
+
+  <div id="registerForm" class="hidden">
+   <h2>Patient Registration</h2>
+   <p class="sub">নতুন রোগী হিসেবে তথ্য দিন</p>
+   <div class="field"><label>রোগীর নাম</label><input id="regName" placeholder="সম্পূর্ণ নাম" autocomplete="name"></div>
+   <div class="field"><label>Gmail Address</label><input type="email" id="regEmail" placeholder="আপনার Gmail" autocomplete="email"></div>
+   <div class="field"><label>জন্মতারিখ</label><input type="date" id="regDob"></div>
+   <div class="field"><label>ঠিকানা</label><input id="regAddress" placeholder="আপনার ঠিকানা"></div>
+   <div class="field"><label>Blood Group</label><input id="regBlood" placeholder="যেমন: B+"></div>
+   <div class="field"><label>Password</label><input type="password" id="regPassword" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="new-password"></div>
+   <button class="btn" id="registerButton" onclick="register()">Registration করুন</button>
+   <p class="switch">আগে Account আছে? <button type="button" onclick="showLogin()">Login করুন</button></p>
+  </div>
+  <div class="alert">আপনার অ্যাকাউন্ট ও স্বাস্থ্য রেকর্ড Firebase ডাটাবেজে সংরক্ষিত হবে।</div>
+ </div>
+</div>
+
+<div id="dashboard" class="hidden">
+<header class="topbar">
+ <div class="logo">MediSafe <span>BD</span></div>
+ <div class="topright">
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <div class="user" id="userInitial">P</div>
+  <button class="logout" onclick="logout()">Logout</button>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="side-title">MY HEALTH</div>
+ <button class="nav active" onclick="openPanel('overview',this)">⌂ &nbsp; Dashboard</button>
+ <button class="nav" onclick="openPanel('profile',this)">👤 &nbsp; Patient Information</button>
+ <button class="nav" onclick="openPanel('symptoms',this)">✍️ &nbsp; Write Your Symptoms</button>
+ <button class="nav" onclick="openPanel('history',this)">📋 &nbsp; Medical History</button>
+ <button class="nav" onclick="openPanel('reports',this)">🧪 &nbsp; Test Reports</button>
+ <button class="nav" onclick="openPanel('prescriptions',this)">💊 &nbsp; Prescriptions</button>
+ <button class="nav" onclick="openPanel('antibiotics',this)">💉 &nbsp; Antibiotic History</button>
+</aside>
+
+<main class="main">
+<section class="panel active" id="overview">
+ <div class="welcome">
+  <h1>Welcome, <span id="welcomeName">Patient</span></h1>
+  <p>আপনার স্বাস্থ্য সংক্রান্ত তথ্য ও রেকর্ড এক জায়গায় দেখুন।</p>
+  <div class="idtag" id="patientID">Patient ID: --</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="symptomCount">0</strong><span>Symptoms Entries</span></div>
+  <div class="stat"><strong id="historyCount">3</strong><span>Medical Records</span></div>
+  <div class="stat"><strong id="reportCount">4</strong><span>Test Reports</span></div>
+  <div class="stat"><strong id="prescriptionCount">0</strong><span>Prescriptions</span></div>
+ </div>
+ <div class="card">
+  <h2 class="heading">Patient Information</h2>
+  <div class="profile-grid">
+   <div><div class="info-label">রোগীর নাম</div><div class="info-value" id="homeName">-</div></div>
+   <div><div class="info-label">বয়স</div><div class="info-value" id="homeAge">-</div></div>
+   <div><div class="info-label">Blood Group</div><div class="info-value" id="homeBlood">-</div></div>
+   <div><div class="info-label">ঠিকানা</div><div class="info-value" id="homeAddress">-</div></div>
+   <div><div class="info-label">Gmail</div><div class="info-value" id="homeEmail">-</div></div>
+   <div><div class="info-label">জন্মতারিখ</div><div class="info-value" id="homeDob">-</div></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2 class="heading">আপনার স্বাস্থ্য রেকর্ড</h2>
+  <p style="color:#718078;font-size:14px;margin-bottom:12px">Write Your Symptoms থেকে Save করা আপনার সমস্যাগুলো এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে।</p>
+  <div id="dashboardSymptoms" class="empty">এখনো কোনো স্বাস্থ্য রেকর্ড যুক্ত হয়নি।</div>
+ </div>
+</section>
+
+<section class="panel" id="profile">
+ <div class="welcome"><h1>Patient Information</h1><p>আপনার ব্যক্তিগত পরিচয় ও তথ্য</p></div>
+ <div class="card"><h2 class="heading">রোগীর বিস্তারিত তথ্য</h2>
+  <div class="profile-grid">
+   <div><div class="info-label">Patient ID</div><div class="info-value" id="profileID">-</div></div>
+   <div><div class="info-label">নাম</div><div class="info-value" id="profileName">-</div></div>
+   <div><div class="info-label">জন্মতারিখ</div><div class="info-value" id="profileDob">-</div></div>
+   <div><div class="info-label">বয়স</div><div class="info-value" id="profileAge">-</div></div>
+   <div><div class="info-label">Blood Group</div><div class="info-value" id="profileBlood">-</div></div>
+   <div><div class="info-label">Gmail</div><div class="info-value" id="profileEmail">-</div></div>
+   <div><div class="info-label">ঠিকানা</div><div class="info-value" id="profileAddress">-</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="symptoms">
+ <div class="welcome"><h1>Write Your Symptoms</h1><p>বাসায় বসে নিজের সমস্যাগুলো লিখে রাখুন।</p></div>
+ <div class="form-card">
+  <h2 class="heading">আপনার সমস্যা লিখুন</h2>
+  <div class="field"><label>সমস্যা কতদিন ধরে হচ্ছে?</label><input id="duration" placeholder="যেমন: ৫ দিন"></div>
+  <div class="field"><label>আপনার কী কী সমস্যা হচ্ছে?</label><textarea id="symptomText" placeholder="আপনার Symptoms বিস্তারিত লিখুন..."></textarea></div>
+  <div class="field"><label>অন্য কোনো তথ্য (ঐচ্ছিক)</label><textarea id="symptomExtra" placeholder="কখন বেশি হয়, আগে হয়েছিল কি না ইত্যাদি"></textarea></div>
+  <button class="btn" id="saveSymptomButton" onclick="saveSymptom()">Save করুন</button>
+  <p class="note">তারিখ ও সময় Save করার মুহূর্তে অটোমেটিক সংরক্ষিত হবে।</p>
+ </div>
+ <h2 class="heading" style="margin-top:24px">আপনার আগের Symptoms</h2>
+ <div id="symptomList" class="empty">এখনো কোনো Symptoms লেখা হয়নি।</div>
+</section>
+
+<section class="panel" id="history">
+ <div class="welcome"><h1>Medical History</h1><p>আগের চিকিৎসা, ডাক্তারের নোট, Investigation ও Prescription দেখুন।</p></div>
+ <div class="history-card">
+  <div class="history-top"><h3>মেরুদণ্ডের ব্যথা সংক্রান্ত চিকিৎসা</h3></div>
+  <p>তারিখ: ১২ জানুয়ারি ২০২৬</p>
+  <h4>Doctor's Assessment</h4>
+  <p>কোমর ও মেরুদণ্ডে ব্যথার বিবরণ। আরও মূল্যায়নের জন্য প্রয়োজনীয় পরীক্ষা করার পরামর্শ দেওয়া হয়েছে।</p>
+  <h4>Investigation Advice</h4><p>X-Ray Spine এবং প্রয়োজনে CT Scan করার পরামর্শ।</p>
+ </div>
+ <div class="history-card">
+  <div class="history-top"><h3>জ্বর ও শারীরিক দুর্বলতা</h3></div>
+  <p>তারিখ: ১৮ মার্চ ২০২৬</p>
+  <h4>Doctor's Assessment</h4>
+  <p>কয়েক দিন ধরে জ্বর ও দুর্বলতার বিবরণ। শারীরিক অবস্থা মূল্যায়নের জন্য রক্ত পরীক্ষার পরামর্শ।</p>
+  <h4>Investigation Advice</h4><p>CBC এবং চিকিৎসকের বিবেচনায় অন্যান্য পরীক্ষা।</p>
+ </div>
+ <div class="history-card">
+  <div class="history-top"><h3>মাথাব্যথা সংক্রান্ত চিকিৎসা</h3></div>
+  <p>তারিখ: ২০ জুন ২০২৬</p>
+  <h4>Doctor's Assessment</h4>
+  <p>মাথার পেছনে ব্যথার বিবরণ। উপসর্গের বিস্তারিত ইতিহাস নেওয়া এবং প্রয়োজন অনুযায়ী ফলোআপের পরামর্শ।</p>
+  <h4>Investigation Advice</h4><p>চিকিৎসকের মূল্যায়নের পর প্রয়োজনীয় পরীক্ষা নির্ধারণ।</p>
+ </div>
+ <h2 class="heading" style="margin-top:22px">Doctor's Prescriptions</h2>
+ <div id="historyPrescriptions"></div>
+</section>
+
+<section class="panel" id="reports">
+ <div class="welcome"><h1>Test Reports</h1><p>আগের ও নতুন পরীক্ষার রিপোর্ট তারিখ অনুযায়ী দেখুন।</p></div>
+ <div class="card">
+  <h2 class="heading">সংরক্ষিত রিপোর্ট</h2>
+  <div class="report-grid">
+   <div class="report-card">
+    <div class="report-preview"><svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+     <rect width="300" height="175" fill="#151b20"/>
+     <g stroke="#b9c9d1" fill="none" stroke-width="5" opacity=".9">
+      <path d="M145 10 Q110 30 142 55 Q115 80 145 105 Q120 132 145 165"/>
+      <path d="M155 10 Q190 30 158 55 Q185 80 155 105 Q180 132 155 165"/>
+      <path d="M137 22 L163 22 M132 42 L168 42 M130 63 L170 63 M130 85 L170 85 M132 108 L168 108 M135 132 L165 132 M140 153 L160 153"/>
+     </g><text x="12" y="18" fill="#dce7eb" font-size="9">CT IMAGE</text>
+    </svg></div>
+    <h3>CT Scan — Lumbar Spine</h3><p>তারিখ: ১২ জানুয়ারি ২০২৬</p>
+    <button class="small-btn" onclick="toggleDetail('ctDetail')">রিপোর্ট দেখুন</button>
+    <div class="detail" id="ctDetail">পরীক্ষা: CT Scan — Lumbar Spine<br>মেরুদণ্ডের CT Scan রিপোর্ট।</div>
+   </div>
+   <div class="report-card">
+    <div class="report-preview"><svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+     <rect width="300" height="175" fill="#111820"/>
+     <g fill="none" stroke="#d9e2e7" stroke-width="4" opacity=".85">
+      <path d="M150 8 Q125 30 150 48 Q126 65 150 83 Q128 105 150 124 Q137 145 150 166"/>
+      <path d="M150 8 Q175 30 150 48 Q174 65 150 83 Q172 105 150 124 Q163 145 150 166"/>
+      <path d="M142 25 L158 25 M139 48 L161 48 M139 72 L161 72 M139 96 L161 96 M140 120 L160 120 M143 144 L157 144"/>
+     </g><text x="12" y="18" fill="#dce7eb" font-size="9">X-RAY IMAGE</text>
+    </svg></div>
+    <h3>X-Ray — Spine</h3><p>তারিখ: ১৫ জানুয়ারি ২০২৬</p>
+    <button class="small-btn" onclick="toggleDetail('xrayDetail')">রিপোর্ট দেখুন</button>
+    <div class="detail" id="xrayDetail">পরীক্ষা: X-Ray Spine<br>মেরুদণ্ডের X-Ray রিপোর্ট।</div>
+   </div>
+   <div class="report-card">
+    <div class="report-preview"><svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+     <rect width="300" height="175" fill="#fff"/><rect x="20" y="14" width="260" height="147" rx="5" fill="#f8faf9" stroke="#aebeb5"/>
+     <text x="32" y="32" fill="#087653" font-size="13" font-weight="bold">LABORATORY REPORT</text><path d="M32 40 H268" stroke="#087653"/>
+     <g fill="#60736a" font-size="9"><text x="32" y="58">Test: CBC</text><text x="32" y="75">Patient: Patient</text><text x="32" y="92">Hemoglobin</text><text x="32" y="109">WBC</text><text x="32" y="126">Platelet</text></g>
+    </svg></div>
+    <h3>CBC Report</h3><p>তারিখ: ১৮ মার্চ ২০২৬</p>
+    <button class="small-btn" onclick="toggleDetail('cbcDetail')">রিপোর্ট দেখুন</button>
+    <div class="detail" id="cbcDetail">পরীক্ষা: Complete Blood Count (CBC)<br>রক্ত পরীক্ষার রিপোর্ট।</div>
+   </div>
+   <div class="report-card">
+    <div class="report-preview"><svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+     <rect width="300" height="175" fill="#fff"/><rect x="20" y="12" width="260" height="151" rx="5" fill="#f8faf9" stroke="#aebeb5"/>
+     <text x="32" y="32" fill="#087653" font-size="13" font-weight="bold">RADIOLOGY REPORT</text><path d="M32 40 H268" stroke="#087653"/>
+     <g fill="#60736a" font-size="9"><text x="32" y="60">Study: Spine Imaging</text><text x="32" y="79">Patient: Patient</text><text x="32" y="98">Clinical Notes</text><text x="32" y="117">Spine Imaging Report</text></g>
+    </svg></div>
+    <h3>Spine Imaging Report</h3><p>তারিখ: ২০ জুন ২০২৬</p>
+    <button class="small-btn" onclick="toggleDetail('spineDetail')">রিপোর্ট দেখুন</button>
+    <div class="detail" id="spineDetail">পরীক্ষা: Spine Imaging<br>Spine Imaging Report।</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="prescriptions">
+ <div class="welcome"><h1>Prescriptions</h1><p>ডাক্তারের দেওয়া Prescription দেখুন।</p></div>
+ <div class="card"><h2 class="heading">Doctor Prescriptions</h2>
+  <p style="color:#718078;font-size:14px">ডাক্তার তৈরি ও Save করা Prescription এখানে দেখা যাবে।</p>
+  <div id="prescriptionList" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<section class="panel" id="antibiotics">
+ <div class="welcome"><h1>Antibiotic History</h1><p>আগে ও বর্তমানে ব্যবহৃত Antibiotic-এর রেকর্ড।</p></div>
+ <div class="card"><h2 class="heading">Antibiotic Records</h2>
+  <p style="color:#718078;font-size:14px">ডাক্তারের Prescription-এ Antibiotic যুক্ত হলে সেখান থেকে এখানে রেকর্ড তৈরি হবে। বাস্তবে কতদিন ওষুধ খেয়েছেন তা আলাদাভাবে নিশ্চিত করতে হবে।</p>
+  <div id="antibioticList" style="margin-top:15px"></div>
+ </div>
+</section>
+</main>
+</div>
+</div>
+
+<script src="patient.js"></script>
+</body>
+</html>

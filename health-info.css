@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+:root{--green:#087653;--dark:#064d3b;--mint:#f0f8f6;--ink:#173c32;--muted:#687d74}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri',sans-serif;background:#f2f8f5;color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+.health-header{background:#fff;border-bottom:1px solid #e6eee9;position:sticky;top:0;z-index:10}
+.health-nav{max-width:1100px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.health-brand{font-family:Arial,sans-serif;font-weight:700;color:var(--dark);font-size:19px}
+.back-home{background:var(--green);color:white;padding:8px 15px;border-radius:10px;font-size:14px}
+.health-hero{padding:42px 20px 35px;background:linear-gradient(130deg,#e3f4eb,#f8fcfa)}
+.health-hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center}
+.kicker{color:var(--green);font-weight:700;font-size:14px}
+.health-hero h1{font-size:clamp(31px,5vw,48px);line-height:1.25;margin:8px 0 12px;color:#123f30}
+.health-hero p{font-size:17px;color:#60776d;max-width:720px}
+.health-illustration{min-height:170px;border-radius:25px;background:linear-gradient(145deg,#d2ecdf,#f7fcf9);display:grid;place-items:center;font-size:78px;box-shadow:inset 0 0 0 1px #d8eae0}
+.health-layout{max-width:1100px;margin:28px auto 55px;padding:0 20px;display:grid;grid-template-columns:245px 1fr;gap:22px;align-items:start}
+.health-toc,.health-card,.notice,.resource-card{background:white;border:1px solid #e5eee8;border-radius:17px;box-shadow:0 7px 22px rgba(24,72,49,.045)}
+.health-toc{padding:18px;position:sticky;top:80px}
+.health-toc h3{font-size:18px;margin-bottom:10px;color:var(--dark)}
+.health-toc a{display:block;padding:7px 9px;border-radius:8px;font-size:14px;color:#526b60}
+.health-toc a:hover{background:#edf7f1;color:var(--green)}
+.health-content{display:grid;gap:18px}
+.health-card{padding:23px 25px;scroll-margin-top:85px}
+.health-card h2{font-size:24px;color:var(--dark);margin-bottom:10px;line-height:1.4}
+.health-card h3{font-size:18px;margin:15px 0 5px;color:#205a43}
+.health-card p{margin:7px 0;color:#536b60}
+.health-card ul,.health-card ol{padding-left:23px;margin:8px 0;color:#536b60}
+.health-card li{margin:5px 0}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.info-tile{background:#f0f8f4;border-radius:12px;padding:14px}
+.info-tile strong{display:block;color:#155b40}
+.notice{padding:17px 19px;border-left:5px solid #d89b28;background:#fffaf0;color:#67532a}
+.notice strong{display:block;margin-bottom:4px}
+.resource-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.resource-card{padding:15px}
+.resource-card strong{display:block;color:#155b40}
+.resource-card a{color:#087653;text-decoration:underline;font-size:14px;overflow-wrap:anywhere}
+.health-footer{background:#104e3c;color:#e6f3ec;text-align:center;padding:24px 15px}
+.health-footer a{text-decoration:underline}
+@media(max-width:760px){.health-hero-inner{grid-template-columns:1fr}.health-illustration{min-height:120px;font-size:60px}.health-layout{grid-template-columns:1fr}.health-toc{position:static}.health-toc nav{display:grid;grid-template-columns:repeat(2,1fr)}.info-grid,.resource-list{grid-template-columns:1fr}.health-card{padding:19px}.health-card h2{font-size:21px}}

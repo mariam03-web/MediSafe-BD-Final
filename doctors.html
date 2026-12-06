@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediSafe BD ডাক্তার ও হাসপাতাল খোঁজার সেবা">
+  <title>ডাক্তার খুঁজুন | MediSafe BD</title>
+  <link rel="stylesheet" href="doctors.css">
+</head>
+<body>
+  <header class="ds-header">
+    <a class="ds-brand" href="index.html"><span class="brand-mark">M</span><span>MediSafe <b>BD</b><small>স্বাস্থ্যসেবা, আপনার হাতেই</small></span></a>
+    <a class="back-home" href="index.html">← হোমপেজে ফিরুন</a>
+  </header>
+
+  <main class="ds-main">
+    <section class="ds-hero">
+      <p class="eyebrow">MEDISAFE BD · DOCTOR DIRECTORY</p>
+      <h1>আপনার প্রয়োজনের ডাক্তার খুঁজুন</h1>
+      <p class="hero-copy">ডাক্তারের নাম, হাসপাতাল অথবা বিশেষজ্ঞের নাম লিখে খুঁজুন। ঢাকা ও গাজীপুরের প্রাথমিক তালিকা থেকে শুরু করুন।</p>
+      <form id="doctorSearchForm" class="search-panel" role="search">
+        <label class="sr-only" for="doctorSearchInput">ডাক্তার, হাসপাতাল বা বিশেষজ্ঞের নাম</label>
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input id="doctorSearchInput" type="search" autocomplete="off" placeholder="যেমন: হৃদরোগ বিশেষজ্ঞ / Evercare / Dr. Nafisa" />
+        <button type="submit">খুঁজুন</button>
+        <button type="button" id="clearSearch" class="clear-btn" aria-label="সার্চ মুছুন">মুছুন</button>
+      </form>
+      <p class="search-hint">নাম, হাসপাতাল, বিশেষজ্ঞ বা বাংলা/ইংরেজি শব্দ দিয়ে খুঁজতে পারবেন।</p>
+    </section>
+
+    <section class="directory-layout" aria-label="ডাক্তার খোঁজার ফলাফল">
+      <aside class="filters">
+        <div class="filter-heading"><h2>ফিল্টার</h2><button id="resetFilters" type="button">রিসেট</button></div>
+        <label for="hospitalTypeFilter">হাসপাতালের ধরন</label>
+        <select id="hospitalTypeFilter">
+          <option value="">সব ধরনের হাসপাতাল</option>
+          <option value="সরকারি">সরকারি</option>
+          <option value="বেসরকারি">বেসরকারি</option>
+        </select>
+        <label for="cityFilter">এলাকা</label>
+        <select id="cityFilter">
+          <option value="">ঢাকা ও গাজীপুর</option>
+          <option value="ঢাকা">ঢাকা</option>
+          <option value="গাজীপুর">গাজীপুর</option>
+        </select>
+        <label for="specialtyFilter">বিশেষজ্ঞ বিভাগ</label>
+        <select id="specialtyFilter"><option value="">সব বিশেষজ্ঞ</option></select>
+        <label for="hospitalFilter">হাসপাতাল</label>
+        <select id="hospitalFilter"><option value="">সব হাসপাতাল</option></select>
+        <div class="filter-note"><span>i</span><p>ফিল্টার পরিবর্তন করলেই ফলাফল আপডেট হবে। সার্চের সঙ্গে ফিল্টার একসঙ্গে ব্যবহার করতে পারবেন।</p></div>
+      </aside>
+
+      <div class="results-area">
+        <div class="results-top">
+          <div><h2>ডাক্তার তালিকা</h2><p id="resultSummary" aria-live="polite">তথ্য লোড হচ্ছে…</p></div>
+          <select id="sortFilter" aria-label="ফলাফল সাজান">
+            <option value="name">নাম অনুযায়ী</option>
+            <option value="hospital">হাসপাতাল অনুযায়ী</option>
+            <option value="specialty">বিশেষজ্ঞ অনুযায়ী</option>
+          </select>
+        </div>
+        <div id="doctorResults" class="doctor-grid" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">⌕</div>
+          <h3>কোনো তথ্য পাওয়া যায়নি</h3>
+          <p>বানান ঠিক আছে কি না দেখুন, অথবা অন্য নাম/বিশেষজ্ঞ দিয়ে খুঁজুন।</p>
+          <button type="button" id="emptyReset">সব ডাক্তার দেখুন</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory-disclaimer">
+      <strong>তথ্য ব্যবহারের আগে জেনে নিন</strong>
+      <p>এই প্রাথমিক তালিকায় হাসপাতালের নিজস্ব ডাক্তার তালিকা এবং প্রকাশ্য ডাক্তার ডিরেক্টরির তথ্য ব্যবহার করা হয়েছে। চিকিৎসকের কর্মস্থল, চেম্বার, সময়সূচি ও সিরিয়াল পরিবর্তিত হতে পারে। যাওয়ার আগে হাসপাতাল/চেম্বারে যোগাযোগ করে নিশ্চিত করুন। BM&DC নিবন্ধন আলাদাভাবে যাচাই করুন।</p>
+      <div class="source-links">
+        <a href="https://www.evercarebd.com/en/dhaka/doctors/all" target="_blank" rel="noopener">Evercare-এর অফিসিয়াল ডাক্তার তালিকা ↗</a>
+        <a href="https://doctorbangladesh.bd/shaheed-tajuddin-ahmad-medical-college-hospital" target="_blank" rel="noopener">গাজীপুরের ডাক্তার ডিরেক্টরি ↗</a>
+        <a href="https://hris.mohfw.gov.bd/public/facility-registry" target="_blank" rel="noopener">DGHS হাসপাতাল রেজিস্ট্রি ↗</a>
+        <a href="https://www.bmdc.org.bd/" target="_blank" rel="noopener">BM&DC ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="ds-footer">© MediSafe BD · স্বাস্থ্য সুরক্ষা সিস্টেম</footer>
+  <script src="doctors.js"></script>
+</body>
+</html>
